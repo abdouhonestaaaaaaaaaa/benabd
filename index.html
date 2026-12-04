@@ -1,0 +1,448 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Honest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Cairo:wght@500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* Layout: an invoice sheet. Line items with dotted leaders, one saturated blue band for Black Friday. */
+:root{
+  --bg:#0B0D0C; --surface:#141816; --fg:#EEF2EF; --muted:#9AA69F; --line:#26302A;
+  --accent:#2EE06B; --accent-fg:#06130B; --soft:#12261A;
+  --bf-bg:#22D65E; --bf-fg:#06130B; --bf-card:rgba(0,0,0,.1); --bf-line:rgba(0,0,0,.35);
+  --bf-btn-bg:#0B0D0C; --bf-btn-fg:#EEF2EF; color-scheme:dark;
+  --f-display:'Bricolage Grotesque','Cairo',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,sans-serif;
+}
+/* One committed look: black and green, identical in light and dark viewer themes. */
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--f-body)}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:clamp(2.5rem,6vw,4.5rem)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.55rem 1.1rem;border-radius:6px;border:1.5px solid var(--fg);background:transparent;color:var(--fg);font:600 .95rem var(--f-body);text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+:is(a,button,input,select):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.eyebrow{font:600 .78rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+html[lang="ar"] .eyebrow,html[lang="ar"] .sheet h3,html[lang="ar"] .tag{letter-spacing:0;text-transform:none}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:1rem}
+.logo{font:800 1.7rem var(--f-display);letter-spacing:-.02em;text-decoration:none}
+.logo b{color:var(--accent)}
+.ctrls{display:flex;gap:.5rem;flex-wrap:wrap}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;padding-top:clamp(1.5rem,5vw,3.5rem)}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.04;font-weight:800;letter-spacing:-.03em;margin:.7rem 0 1.1rem}
+h1 .acc{color:var(--accent)}
+html[lang="ar"] h1{line-height:1.35;letter-spacing:0}
+.lead{color:var(--muted);font-size:1.1rem;max-width:52ch}
+.cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.6rem}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.25rem 1.25rem 1.5rem}
+.sheet h3{font:600 .78rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem}
+.line{display:flex;align-items:baseline;gap:.6rem;padding-block:.35rem;font-variant-numeric:tabular-nums}
+.line .dots{flex:1;min-width:1rem;border-bottom:2px dotted var(--line);transform:translateY(-.25em)}
+.line.total{border-top:1.5px solid var(--fg);margin-top:.6rem;padding-top:.8rem;font-weight:700;font-size:1.15rem}
+.stamp{display:inline-block;margin-top:1.1rem;border:2px solid var(--accent);color:var(--accent);padding:.2rem .7rem;border-radius:4px;font:700 .85rem var(--f-display);transform:rotate(-3deg)}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem 2rem;padding-block:1rem 0}
+.why div{border-top:1.5px solid var(--fg);padding-top:.8rem}
+.why h3{font-size:1.15rem;font-weight:700;margin-bottom:.25rem}
+.why p{color:var(--muted);font-size:.95rem}
+
+/* price list */
+.sec-h{font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.02em;line-height:1.12}
+html[lang="ar"] .sec-h{line-height:1.4;letter-spacing:0}
+.sec-p{color:var(--muted);max-width:60ch;margin:.6rem 0 2rem}
+.items{border-top:1.5px solid var(--fg)}
+.item{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.5rem;padding-block:1.1rem;border-bottom:1px solid var(--line)}
+.item .info{flex:1 1 280px;min-width:0}
+.item h3{font-size:1.2rem;font-weight:700}
+.item p{margin-top:.15rem;color:var(--muted);font-size:.92rem}
+.item .days{color:var(--muted);font-size:.9rem;min-width:5.5rem}
+.item .price{font:700 1.3rem var(--f-display);font-variant-numeric:tabular-nums;min-width:7.5rem;text-align:end}
+.pick{min-height:40px;padding:.35rem .9rem;border-radius:6px;border:1.5px solid var(--line);background:transparent;color:var(--fg);font:600 .88rem var(--f-body);cursor:pointer}
+.pick:hover{border-color:var(--accent);color:var(--accent)}
+
+/* black friday */
+.bf{background:var(--bf-bg);color:var(--bf-fg)}
+.tag{display:inline-block;border:1.5px solid var(--bf-line);padding:.2rem .75rem;border-radius:999px;font:700 .8rem var(--f-body);letter-spacing:.08em;text-transform:uppercase}
+.bf .sec-h{margin-top:.9rem}
+.bf .sec-p{color:var(--bf-fg);opacity:.85;margin-bottom:0}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:2rem}
+.offer{background:var(--bf-card);border:1px solid var(--bf-line);border-radius:8px;padding:1.25rem;display:flex;flex-direction:column;gap:.8rem;min-width:0}
+.offer h3{font-size:1.3rem;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.offer .badge{font:700 .8rem var(--f-body);border:1.5px solid var(--bf-line);border-radius:4px;padding:.1rem .45rem;white-space:nowrap}
+.offer ul{margin:0;padding-inline-start:1.1rem}
+.offer .was{text-decoration:line-through;opacity:.8;font-variant-numeric:tabular-nums}
+.offer .now{font:800 2.2rem var(--f-display);line-height:1.1;font-variant-numeric:tabular-nums}
+.offer .btn{margin-top:auto;background:var(--bf-btn-bg);border-color:var(--bf-btn-bg);color:var(--bf-btn-fg)}
+
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem}
+@media (max-width:820px){.book{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.25rem;min-width:0}
+.panel h3{font:600 .78rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem}
+html[lang="ar"] .panel h3{letter-spacing:0;text-transform:none}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+.cal-head strong{font:700 1.1rem var(--f-display);text-transform:capitalize}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:6px;cursor:pointer}
+.icon-btn:disabled{opacity:.35;cursor:not-allowed}
+[dir="rtl"] .icon-btn svg{transform:scaleX(-1)}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{text-align:center;font-size:.75rem;color:var(--muted);padding-block:.3rem}
+.day{aspect-ratio:1;min-height:40px;border:1px solid transparent;background:transparent;color:var(--fg);border-radius:6px;font:500 .95rem var(--f-body);cursor:pointer;font-variant-numeric:tabular-nums}
+.day.today{border-color:var(--line)}
+.day:hover:not(:disabled){border-color:var(--accent)}
+.day:disabled{color:var(--muted);opacity:.4;cursor:not-allowed}
+.day[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.note{color:var(--muted);font-size:.85rem;margin-top:.7rem}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;margin-bottom:1.3rem}
+.slot{min-height:44px;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:6px;font:500 .95rem var(--f-body);cursor:pointer;font-variant-numeric:tabular-nums}
+.slot:hover:not(:disabled){border-color:var(--accent)}
+.slot:disabled{opacity:.4;cursor:not-allowed}
+.slot[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.3rem}
+input,select{width:100%;min-height:44px;padding:.6rem .8rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:400 1rem var(--f-body);margin-bottom:1rem}
+.summary{background:var(--soft);padding:.8rem 1rem;border-radius:6px;font-weight:500;margin-bottom:1rem}
+
+footer{border-top:1.5px solid var(--fg);padding-block:1.5rem 2rem}
+.foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
+#wa-num{direction:ltr;unicode-bidi:isolate;font:600 1.15rem var(--f-display);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<header class="wrap top">
+  <a class="logo" href="#top">Honest<b>.</b></a>
+  <div class="ctrls">
+    <button class="btn" id="lang" type="button" data-i18n="toggle"></button>
+    <a class="btn primary" id="wa-top" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<main id="top">
+<section class="wrap hero">
+  <div>
+    <p class="eyebrow" data-i18n="kicker"></p>
+    <h1><span data-i18n="h1a"></span> <span class="acc" data-i18n="h1b"></span></h1>
+    <p class="lead" data-i18n="lead"></p>
+    <div class="cta">
+      <a class="btn primary" href="#reserver" data-i18n="cta1"></a>
+      <a class="btn" id="wa-hero" href="#" target="_blank" rel="noopener" data-i18n="cta2"></a>
+    </div>
+  </div>
+  <aside class="sheet" aria-labelledby="qt">
+    <h3 id="qt" data-i18n="qt"></h3>
+    <div id="quote"></div>
+    <span class="stamp" data-i18n="stamp"></span>
+  </aside>
+</section>
+
+<section class="wrap" style="padding-top:0">
+  <div class="why" id="why"></div>
+</section>
+
+<section class="wrap" id="tarifs">
+  <h2 class="sec-h" data-i18n="svc_h"></h2>
+  <p class="sec-p" data-i18n="svc_p"></p>
+  <div class="items" id="items"></div>
+</section>
+
+<section class="bf" id="black-friday">
+  <div class="wrap">
+    <span class="tag" data-i18n="bf_tag"></span>
+    <h2 class="sec-h" data-i18n="bf_h"></h2>
+    <p class="sec-p" data-i18n="bf_p"></p>
+    <div class="offers" id="offers"></div>
+  </div>
+</section>
+
+<section class="wrap" id="reserver">
+  <h2 class="sec-h" data-i18n="book_h"></h2>
+  <p class="sec-p" data-i18n="book_p"></p>
+  <div class="book">
+    <div class="panel">
+      <h3 data-i18n="day_t"></h3>
+      <div class="cal-head">
+        <button class="icon-btn" id="prev" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <strong id="calTitle"></strong>
+        <button class="icon-btn" id="next" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="grid7" id="cal"></div>
+      <p class="note" data-i18n="closed"></p>
+    </div>
+    <div class="panel">
+      <h3 data-i18n="time_t"></h3>
+      <div class="slots" id="slots"></div>
+      <label for="svc" data-i18n="svc_l"></label>
+      <select id="svc"></select>
+      <label for="name" data-i18n="name_l"></label>
+      <input id="name" type="text" autocomplete="name" data-i18n-ph="name_ph">
+      <p class="summary" id="summary" aria-live="polite"></p>
+      <a class="btn primary" id="confirm" href="#reserver" target="_blank" rel="noopener" aria-disabled="true" data-i18n="confirm" style="width:100%"></a>
+      <p class="note" data-i18n="book_note"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <p data-i18n="foot_p"></p>
+      <span id="wa-num"></span>
+    </div>
+    <button class="btn" id="copy" type="button" data-i18n="copy"></button>
+    <p class="note" style="margin:0">© Honest</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var WA = "212614064451";            /* WhatsApp number, digits only, with country code */
+  var WA_SHOW = "+212 6 14 06 44 51"; /* number as displayed */
+
+  var SERV = [
+    {id:"logo", n:{fr:"Logo", ar:"شعار"}, i:{fr:"2 concepts, 2 révisions, fichiers vectoriels", ar:"مفهومان، تعديلان، ملفات vector"}, d:4, p:800},
+    {id:"identity", n:{fr:"Identité visuelle", ar:"هوية بصرية"}, i:{fr:"Logo, couleurs, typographie, charte PDF", ar:"شعار، ألوان، خطوط، دليل PDF"}, d:7, p:2500},
+    {id:"card", n:{fr:"Carte de visite", ar:"بطاقة تعريف"}, i:{fr:"Recto-verso, fichier prêt à imprimer", ar:"وجهان، ملف جاهز للطباعة"}, d:2, p:400},
+    {id:"social", n:{fr:"Pack 10 posts réseaux sociaux", ar:"10 منشورات للشبكات الاجتماعية"}, i:{fr:"Modèles modifiables, français et arabe", ar:"قوالب قابلة للتعديل، عربي وفرنسي"}, d:5, p:600},
+    {id:"flyer", n:{fr:"Flyer ou affiche", ar:"فلايير أو ملصق"}, i:{fr:"Du format A5 au A3, 2 révisions", ar:"من A5 إلى A3، تعديلان"}, d:2, p:350},
+    {id:"pack", n:{fr:"Packaging ou étiquette produit", ar:"تغليف أو ملصق منتج"}, i:{fr:"Dessin à plat, fichier prêt pour l'imprimeur", ar:"تصميم مسطح، ملف جاهز للمطبعة"}, d:5, p:1200},
+    {id:"web", n:{fr:"Maquette de site web", ar:"تصميم واجهة موقع"}, i:{fr:"Jusqu'à 5 pages, version mobile et bureau", ar:"حتى 5 صفحات، نسخة هاتف وحاسوب"}, d:8, p:3000}
+  ];
+  var OFFERS = [
+    {id:"bf1", n:{fr:"Démarrage", ar:"الانطلاقة"}, it:{fr:["Logo","Carte de visite"], ar:["شعار","بطاقة تعريف"]}, reg:1200, now:840},
+    {id:"bf2", n:{fr:"Marque", ar:"العلامة"}, it:{fr:["Logo","Identité visuelle","Pack 10 posts"], ar:["شعار","هوية بصرية","10 منشورات"]}, reg:3900, now:2730},
+    {id:"bf3", n:{fr:"Complet", ar:"الباقة الكاملة"}, it:{fr:["Identité visuelle","Maquette de site web","Packaging"], ar:["هوية بصرية","تصميم واجهة موقع","تغليف"]}, reg:6700, now:4690}
+  ];
+  var SLOTS = ["10:00","11:00","12:00","14:00","15:00","16:00","17:00"];
+
+  var T = {
+    fr:{
+      toggle:"العربية", kicker:"Studio de design · Français et arabe",
+      h1a:"Du design clair.", h1b:"Des prix clairs.",
+      lead:"Logos, identités visuelles, supports pour les réseaux sociaux et l'impression, en français et en arabe. Chaque prix est affiché avant que vous ne preniez contact.",
+      cta1:"Réserver un appel", cta2:"Écrire sur WhatsApp",
+      qt:"Exemple de devis", total:"Total", stamp:"Sans frais cachés",
+      why1:"Prix affichés", why1p:"Tout est sur cette page. Le devis final ne change pas.",
+      why2:"Révisions incluses", why2p:"Chaque projet comprend des retouches, sans supplément.",
+      why3:"Français et arabe", why3p:"Mise en page, typographie et sens de lecture adaptés aux deux langues.",
+      svc_h:"Services et tarifs", svc_p:"Prix en dirhams (MAD). Les délais courent à partir de la validation du brief.",
+      pick:"Choisir",
+      bf_tag:"Fin d'année", bf_h:"−30 % sur les packs",
+      bf_p:"Trois offres groupées, mêmes livrables, prix réduit.",
+      bf_cta:"Profiter de l'offre", bf_was:"au lieu de", bf_pref:"Fin d'année · ",
+      svc_group:"Services", off_group:"Offres de fin d'année",
+      book_h:"Réservez un appel", book_p:"Choisissez un jour et une heure. Votre demande s'ouvre dans WhatsApp et le créneau est confirmé dès notre réponse.",
+      day_t:"Jour", time_t:"Heure", closed:"Fermé le dimanche.",
+      svc_l:"Service", name_l:"Votre nom", name_ph:"Prénom et nom",
+      sum_empty:"Choisissez un jour, une heure et saisissez votre nom.",
+      sum_ok:"Appel le {d} à {t}",
+      confirm:"Envoyer sur WhatsApp", book_note:"Rien n'est envoyé avant que vous appuyiez sur Envoyer dans WhatsApp.",
+      foot_p:"Écrivez-nous sur WhatsApp", copy:"Copier le numéro", copied:"Copié",
+      prev:"Mois précédent", next:"Mois suivant", unit:"MAD",
+      msg:"Bonjour Honest, je souhaite réserver un appel le {d} à {t}.\nService : {s}\nNom : {n}"
+    },
+    ar:{
+      toggle:"Français", kicker:"استوديو تصميم · عربي وفرنسي",
+      h1a:"تصميم واضح.", h1b:"أسعار واضحة.",
+      lead:"شعارات، هويات بصرية، وتصاميم للشبكات الاجتماعية والطباعة، بالعربية والفرنسية. كل سعر معلن قبل أن تتواصل معنا.",
+      cta1:"احجز موعدًا", cta2:"راسلنا على واتساب",
+      qt:"مثال على عرض سعر", total:"المجموع", stamp:"بدون رسوم مخفية",
+      why1:"أسعار معلنة", why1p:"كل شيء على هذه الصفحة. العرض النهائي لا يتغير.",
+      why2:"تعديلات مشمولة", why2p:"كل مشروع يتضمن تعديلات دون مقابل إضافي.",
+      why3:"عربي وفرنسي", why3p:"تنسيق وخطوط واتجاه قراءة مناسب للغتين.",
+      svc_h:"الخدمات والأسعار", svc_p:"الأسعار بالدرهم. تبدأ الآجال من لحظة الموافقة على الطلب.",
+      pick:"اختر",
+      bf_tag:"نهاية السنة", bf_h:"تخفيض 30% على الباقات",
+      bf_p:"ثلاثة عروض مجمّعة، نفس المخرجات، بسعر مخفّض.",
+      bf_cta:"استفد من العرض", bf_was:"بدل", bf_pref:"نهاية السنة · ",
+      svc_group:"الخدمات", off_group:"عروض نهاية السنة",
+      book_h:"احجز موعد مكالمة", book_p:"اختر يومًا وساعة. يُفتح طلبك في واتساب ويُؤكَّد الموعد فور ردّنا.",
+      day_t:"اليوم", time_t:"الساعة", closed:"مغلق يوم الأحد.",
+      svc_l:"الخدمة", name_l:"اسمك", name_ph:"الاسم الكامل",
+      sum_empty:"اختر يومًا وساعة وأدخل اسمك.",
+      sum_ok:"مكالمة يوم {d} على الساعة {t}",
+      confirm:"أرسل عبر واتساب", book_note:"لا يُرسل شيء حتى تضغط على إرسال داخل واتساب.",
+      foot_p:"راسلنا على واتساب", copy:"نسخ الرقم", copied:"تم النسخ",
+      prev:"الشهر السابق", next:"الشهر التالي", unit:"درهم",
+      msg:"مرحبا Honest، أريد حجز موعد مكالمة يوم {d} على الساعة {t}.\nالخدمة: {s}\nالاسم: {n}"
+    }
+  };
+
+  var lang = "fr";
+  try { var s = localStorage.getItem("honest-lang"); if (s === "ar" || s === "fr") lang = s; } catch (e) {}
+
+  var $ = function(q){ return document.querySelector(q); };
+  var t = function(k){ return T[lang][k]; };
+  var loc = function(){ return lang === "ar" ? "ar-MA-u-nu-latn" : "fr-FR"; };
+  var money = function(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " " + t("unit"); };
+  var dayLbl = function(n){ return lang === "ar" ? (n === 2 ? "يومان" : n + " أيام") : n + " jours"; };
+  var svcById = function(id){ return SERV.filter(function(x){ return x.id === id; })[0]; };
+  var offById = function(id){ return OFFERS.filter(function(x){ return x.id === id; })[0]; };
+
+  var n0 = new Date();
+  var today = new Date(n0.getFullYear(), n0.getMonth(), n0.getDate());
+  var st = { view:{ y:today.getFullYear(), m:today.getMonth() }, date:null, time:null, name:"", svc:"logo" };
+
+  function iso(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+  function dateText(){
+    var p = st.date.split("-").map(Number);
+    return new Intl.DateTimeFormat(loc(), {weekday:"long", day:"numeric", month:"long"}).format(new Date(p[0], p[1]-1, p[2]));
+  }
+  function svcName(id){
+    var s = svcById(id); if (s) return s.n[lang];
+    var o = offById(id); return t("bf_pref") + o.n[lang];
+  }
+
+  function renderQuote(){
+    var a = svcById("logo"), b = svcById("card");
+    var rows = [a, b].map(function(x){
+      return '<div class="line"><span>' + x.n[lang] + '</span><span class="dots"></span><span>' + money(x.p) + '</span></div>';
+    }).join("");
+    rows += '<div class="line total"><span>' + t("total") + '</span><span class="dots"></span><span>' + money(a.p + b.p) + '</span></div>';
+    $("#quote").innerHTML = rows;
+  }
+  function renderWhy(){
+    $("#why").innerHTML = [1,2,3].map(function(i){
+      return '<div><h3>' + t("why"+i) + '</h3><p>' + t("why"+i+"p") + '</p></div>';
+    }).join("");
+  }
+  function renderItems(){
+    $("#items").innerHTML = SERV.map(function(x){
+      return '<div class="item"><div class="info"><h3>' + x.n[lang] + '</h3><p>' + x.i[lang] + '</p></div>' +
+        '<span class="days">' + dayLbl(x.d) + '</span><span class="price">' + money(x.p) + '</span>' +
+        '<button class="pick" type="button" data-pick="' + x.id + '">' + t("pick") + '</button></div>';
+    }).join("");
+  }
+  function renderOffers(){
+    $("#offers").innerHTML = OFFERS.map(function(o){
+      var pct = Math.round((1 - o.now / o.reg) * 100);
+      return '<div class="offer"><h3><span>' + o.n[lang] + '</span><span class="badge">' + (lang === "ar" ? pct + "%-" : "−" + pct + " %") + '</span></h3>' +
+        '<ul>' + o.it[lang].map(function(i){ return "<li>" + i + "</li>"; }).join("") + '</ul>' +
+        '<div><div class="was">' + t("bf_was") + " " + money(o.reg) + '</div><div class="now">' + money(o.now) + '</div></div>' +
+        '<button class="btn" type="button" data-pick="' + o.id + '">' + t("bf_cta") + '</button></div>';
+    }).join("");
+  }
+  function renderSelect(){
+    var sel = $("#svc");
+    sel.innerHTML = '<optgroup label="' + t("svc_group") + '">' +
+      SERV.map(function(x){ return '<option value="' + x.id + '">' + x.n[lang] + ' · ' + money(x.p) + '</option>'; }).join("") +
+      '</optgroup><optgroup label="' + t("off_group") + '">' +
+      OFFERS.map(function(o){ return '<option value="' + o.id + '">' + o.n[lang] + ' · ' + money(o.now) + '</option>'; }).join("") +
+      '</optgroup>';
+    sel.value = st.svc;
+  }
+  function renderCal(){
+    var y = st.view.y, m = st.view.m, g = $("#cal");
+    $("#calTitle").textContent = new Intl.DateTimeFormat(loc(), {month:"long", year:"numeric"}).format(new Date(y, m, 1));
+    g.innerHTML = "";
+    for (var i = 0; i < 7; i++){
+      var h = document.createElement("div"); h.className = "dow";
+      h.textContent = new Intl.DateTimeFormat(loc(), {weekday:"short"}).format(new Date(2024, 0, 1 + i));
+      g.appendChild(h);
+    }
+    var first = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate();
+    for (var k = 0; k < first; k++) g.appendChild(document.createElement("span"));
+    for (var d = 1; d <= n; d++){
+      (function(d){
+        var dt = new Date(y, m, d), key = iso(dt);
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "day" + (key === iso(today) ? " today" : "");
+        b.textContent = d;
+        b.disabled = dt <= today || dt.getDay() === 0;
+        b.setAttribute("aria-pressed", String(st.date === key));
+        b.addEventListener("click", function(){ st.date = key; renderCal(); renderSlots(); update(); });
+        g.appendChild(b);
+      })(d);
+    }
+    var minV = new Date(today.getFullYear(), today.getMonth(), 1), maxV = new Date(today.getFullYear(), today.getMonth() + 2, 1);
+    var cur = new Date(y, m, 1);
+    $("#prev").disabled = cur <= minV;
+    $("#next").disabled = cur >= maxV;
+  }
+  function renderSlots(){
+    var box = $("#slots"); box.innerHTML = "";
+    SLOTS.forEach(function(s){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "slot"; b.textContent = s;
+      b.disabled = !st.date;
+      b.setAttribute("aria-pressed", String(st.time === s));
+      b.addEventListener("click", function(){ st.time = s; renderSlots(); update(); });
+      box.appendChild(b);
+    });
+  }
+  function update(){
+    var ready = !!(st.date && st.time && st.name.trim());
+    var sum = $("#summary"), a = $("#confirm");
+    if (st.date && st.time){
+      sum.textContent = t("sum_ok").replace("{d}", dateText()).replace("{t}", st.time) + " · " + svcName(st.svc) + (st.name.trim() ? "" : " — " + t("name_l"));
+    } else {
+      sum.textContent = t("sum_empty");
+    }
+    if (ready){
+      var msg = t("msg").replace("{d}", dateText()).replace("{t}", st.time).replace("{s}", svcName(st.svc)).replace("{n}", st.name.trim());
+      a.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+      a.setAttribute("aria-disabled", "false");
+    } else {
+      a.href = "#reserver";
+      a.setAttribute("aria-disabled", "true");
+    }
+  }
+  function applyLang(){
+    var h = document.documentElement;
+    h.lang = lang; h.dir = lang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(function(e){ e.textContent = t(e.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(e){ e.placeholder = t(e.getAttribute("data-i18n-ph")); });
+    $("#prev").setAttribute("aria-label", t("prev"));
+    $("#next").setAttribute("aria-label", t("next"));
+    renderQuote(); renderWhy(); renderItems(); renderOffers(); renderSelect(); renderCal(); renderSlots(); update();
+  }
+  function setSvc(id){
+    st.svc = id; $("#svc").value = id; update();
+    $("#reserver").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  $("#lang").addEventListener("click", function(){
+    lang = lang === "fr" ? "ar" : "fr";
+    try { localStorage.setItem("honest-lang", lang); } catch (e) {}
+    applyLang();
+  });
+  $("#prev").addEventListener("click", function(){ st.view = { y:new Date(st.view.y, st.view.m - 1, 1).getFullYear(), m:new Date(st.view.y, st.view.m - 1, 1).getMonth() }; renderCal(); });
+  $("#next").addEventListener("click", function(){ st.view = { y:new Date(st.view.y, st.view.m + 1, 1).getFullYear(), m:new Date(st.view.y, st.view.m + 1, 1).getMonth() }; renderCal(); });
+  $("#svc").addEventListener("change", function(e){ st.svc = e.target.value; update(); });
+  $("#name").addEventListener("input", function(e){ st.name = e.target.value; update(); });
+  $("#confirm").addEventListener("click", function(e){
+    if (this.getAttribute("aria-disabled") === "true"){ e.preventDefault(); $("#summary").style.outline = "2px solid var(--accent)"; setTimeout(function(){ $("#summary").style.outline = ""; }, 1400); }
+  });
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-pick]"); if (b) setSvc(b.getAttribute("data-pick"));
+  });
+  $("#copy").addEventListener("click", function(){
+    var btn = $("#copy");
+    function done(){ btn.textContent = t("copied"); setTimeout(function(){ btn.textContent = t("copy"); }, 1800); }
+    try {
+      navigator.clipboard.writeText(WA_SHOW).then(done, function(){ sel(); });
+    } catch (e) { sel(); }
+    function sel(){ var r = document.createRange(); r.selectNodeContents($("#wa-num")); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  });
+
+  $("#wa-top").href = "https://wa.me/" + WA;
+  $("#wa-hero").href = "https://wa.me/" + WA;
+  $("#wa-num").textContent = WA_SHOW;
+  applyLang();
+})();
+</script>
+
+</body></html>
