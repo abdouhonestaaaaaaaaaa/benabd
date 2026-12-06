@@ -112,6 +112,12 @@ label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.3rem}
 input,select{width:100%;min-height:44px;padding:.6rem .8rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:400 1rem var(--f-body);margin-bottom:1rem}
 .summary{background:var(--soft);padding:.8rem 1rem;border-radius:6px;font-weight:500;margin-bottom:1rem}
 
+/* video */
+.vid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+@media (max-width:760px){.vid{grid-template-columns:minmax(0,1fr)}}
+.vid-frame{justify-self:center;width:min(240px,100%);aspect-ratio:9/16;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 0 0 6px var(--soft)}
+.vid-frame video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+
 footer{border-top:1.5px solid var(--fg);padding-block:1.5rem 2rem}
 .foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
 #wa-num{direction:ltr;unicode-bidi:isolate;font:600 1.15rem var(--f-display);font-variant-numeric:tabular-nums}
@@ -149,6 +155,19 @@ footer{border-top:1.5px solid var(--fg);padding-block:1.5rem 2rem}
 
 <section class="wrap" style="padding-top:0">
   <div class="why" id="why"></div>
+</section>
+
+<section class="wrap" id="video">
+  <div class="vid">
+    <div>
+      <p class="eyebrow" data-i18n="vid_k"></p>
+      <h2 class="sec-h" data-i18n="vid_h"></h2>
+      <p class="sec-p" data-i18n="vid_p"></p>
+    </div>
+    <div class="vid-frame">
+      <video src="/videos/benabdo.mp4#t=0.1" controls playsinline preload="metadata" width="720" height="1280"></video>
+    </div>
+  </div>
 </section>
 
 <section class="wrap" id="tarifs">
@@ -237,6 +256,7 @@ footer{border-top:1.5px solid var(--fg);padding-block:1.5rem 2rem}
       why1:"Prix affichés", why1p:"Tout est sur cette page. Le devis final ne change pas.",
       why2:"Révisions incluses", why2p:"Chaque projet comprend des retouches, sans supplément.",
       why3:"Français et arabe", why3p:"Mise en page, typographie et sens de lecture adaptés aux deux langues.",
+      vid_k:"En vidéo", vid_h:"Découvrez Honest en 30 secondes", vid_p:"Un aperçu rapide de notre travail et de notre façon de faire. Appuyez sur lecture, avec le son.",
       svc_h:"Services et tarifs", svc_p:"Prix en dirhams (MAD). Les délais courent à partir de la validation du brief.",
       pick:"Choisir",
       bf_tag:"Fin d'année", bf_h:"−30 % sur les packs",
@@ -262,6 +282,7 @@ footer{border-top:1.5px solid var(--fg);padding-block:1.5rem 2rem}
       why1:"أسعار معلنة", why1p:"كل شيء على هذه الصفحة. العرض النهائي لا يتغير.",
       why2:"تعديلات مشمولة", why2p:"كل مشروع يتضمن تعديلات دون مقابل إضافي.",
       why3:"عربي وفرنسي", why3p:"تنسيق وخطوط واتجاه قراءة مناسب للغتين.",
+      vid_k:"بالفيديو", vid_h:"تعرّف على Honest في 30 ثانية", vid_p:"لمحة سريعة عن أعمالنا وطريقة اشتغالنا. اضغط على التشغيل مع الصوت.",
       svc_h:"الخدمات والأسعار", svc_p:"الأسعار بالدرهم. تبدأ الآجال من لحظة الموافقة على الطلب.",
       pick:"اختر",
       bf_tag:"نهاية السنة", bf_h:"تخفيض 30% على الباقات",
